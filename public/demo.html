@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfinPush test page</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="auth">
+    <div class="card">
+      <h1>Test page</h1>
+      <p class="muted">This page behaves like a website with the SDK installed. Subscribe here, then send a notification from the dashboard.</p>
+      <p id="state" class="muted">Loading…</p>
+      <div class="actions">
+        <button class="btn primary" id="sub">Subscribe</button>
+        <button class="btn" id="unsub">Unsubscribe</button>
+      </div>
+    </div>
+  </main>
+  <script>
+    var key = new URLSearchParams(location.search).get('key');
+    var state = document.getElementById('state');
+    function refresh() {
+      if (!window.InfinPush || !InfinPush.isSubscribed) return;
+      if (!InfinPush.isSupported()) { state.textContent = 'This browser does not support web push.'; return; }
+      InfinPush.isSubscribed().then(function (yes) {
+        state.textContent = yes ? 'Subscribed on this browser.' : 'Not subscribed (permission: ' + Notification.permission + ').';
+      });
+    }
+    if (!key) {
+      state.textContent = 'Open this page from the Setup tab of a site so the link carries its key.';
+    } else {
+      var s = document.createElement('script');
+      s.src = '/sdk/push.js';
+      s.setAttribute('data-key', key);
+      s.onload = refresh;
+      document.head.appendChild(s);
+    }
+    document.getElementById('sub').onclick = function () { InfinPush.subscribe().then(refresh, function (e) { state.textContent = String(e); }); };
+    document.getElementById('unsub').onclick = function () { InfinPush.unsubscribe().then(refresh); };
+  </script>
+</body>
+</html>

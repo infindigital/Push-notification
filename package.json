@@ -1,0 +1,19 @@
+{
+  "name": "infinpush",
+  "version": "1.0.0",
+  "description": "Self-hosted web push notification platform: multi-site dashboard, JS SDK, campaigns, segments and REST API",
+  "main": "server.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "web-push": "^4.0.0"
+  }
+}
